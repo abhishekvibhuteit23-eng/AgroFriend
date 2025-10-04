@@ -1,0 +1,17 @@
+{
+  "name": "agrofriend",
+  "version": "1.0.0",
+  "description": "AI-driven crop and organic input recommendation system",
+  "main": "index.html",
+  "scripts": {
+    "dev": "live-server --port=3000 --open=/index.html",
+    "start": "live-server --port=3000"
+  },
+  "keywords": ["agriculture", "AI", "crop-recommendation", "organic-inputs"],
+  "author": "AgroFriend Team",
+  "license": "MIT",
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  }
+}
+

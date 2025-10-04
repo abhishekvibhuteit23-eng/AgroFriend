@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroFriend - AI-Driven Agriculture Solutions</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-seedling"></i>
+                <span>AgroFriend</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#crop-recommendation">Crop Recommendation</a></li>
+                <li><a href="#organic-inputs">Organic Inputs</a></li>
+                <li><a href="#feedback">Feedback</a></li>
+                <li><a href="#about">About</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>AI-Driven Agriculture Solutions</h1>
+            <p>Get personalized crop recommendations and organic input suggestions based on your soil data and climate conditions</p>
+            <div class="hero-buttons">
+                <a href="#crop-recommendation" class="btn btn-primary">Get Crop Recommendations</a>
+                <a href="#organic-inputs" class="btn btn-secondary">Find Organic Inputs</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <i class="fas fa-leaf"></i>
+        </div>
+    </section>
+
+    <!-- Crop Recommendation Section -->
+    <section id="crop-recommendation" class="section">
+        <div class="container">
+            <h2 class="section-title">Crop Recommendation</h2>
+            <p class="section-subtitle">Get AI-powered crop suggestions based on your soil and climate data</p>
+            
+            <div class="form-container">
+                <form id="cropForm" class="recommendation-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="soilType">Soil Type</label>
+                            <select id="soilType" name="soilType" required>
+                                <option value="">Select Soil Type</option>
+                                <option value="clay">Clay</option>
+                                <option value="sandy">Sandy</option>
+                                <option value="loamy">Loamy</option>
+                                <option value="silty">Silty</option>
+                                <option value="peaty">Peaty</option>
+                                <option value="chalky">Chalky</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="soilPh">Soil pH Level</label>
+                            <input type="number" id="soilPh" name="soilPh" min="0" max="14" step="0.1" placeholder="6.5" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="soilMoisture">Soil Moisture (%)</label>
+                            <input type="number" id="soilMoisture" name="soilMoisture" min="0" max="100" placeholder="60" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="soilNutrients">Soil Nutrients (N-P-K)</label>
+                            <input type="text" id="soilNutrients" name="soilNutrients" placeholder="10-20-15" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="temperature">Average Temperature (°C)</label>
+                            <input type="number" id="temperature" name="temperature" min="-50" max="50" placeholder="25" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="humidity">Humidity (%)</label>
+                            <input type="number" id="humidity" name="humidity" min="0" max="100" placeholder="70" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="rainfall">Annual Rainfall (mm)</label>
+                            <input type="number" id="rainfall" name="rainfall" min="0" placeholder="1200" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="season">Growing Season</label>
+                            <select id="season" name="season" required>
+                                <option value="">Select Season</option>
+                                <option value="spring">Spring</option>
+                                <option value="summer">Summer</option>
+                                <option value="autumn">Autumn</option>
+                                <option value="winter">Winter</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="farmSize">Farm Size (acres)</label>
+                            <input type="number" id="farmSize" name="farmSize" min="0.1" step="0.1" placeholder="5.0" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-large">
+                        <i class="fas fa-robot"></i>
+                        Get AI Recommendations
+                    </button>
+                </form>
+
+                <div id="cropResults" class="results-container" style="display: none;">
+                    <h3>Recommended Crops</h3>
+                    <div id="cropRecommendations" class="recommendations-grid"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Organic Input Recommendation Section -->
+    <section id="organic-inputs" class="section bg-light">
+        <div class="container">
+            <h2 class="section-title">Organic Input Recommendations</h2>
+            <p class="section-subtitle">Discover the best organic inputs for your selected crops</p>
+            
+            <div class="form-container">
+                <form id="organicForm" class="recommendation-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="selectedCrop">Selected Crop</label>
+                            <select id="selectedCrop" name="selectedCrop" required>
+                                <option value="">Select a Crop</option>
+                                <option value="tomato">Tomato</option>
+                                <option value="wheat">Wheat</option>
+                                <option value="rice">Rice</option>
+                                <option value="corn">Corn</option>
+                                <option value="potato">Potato</option>
+                                <option value="onion">Onion</option>
+                                <option value="carrot">Carrot</option>
+                                <option value="lettuce">Lettuce</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="growthStage">Growth Stage</label>
+                            <select id="growthStage" name="growthStage" required>
+                                <option value="">Select Growth Stage</option>
+                                <option value="seedling">Seedling</option>
+                                <option value="vegetative">Vegetative</option>
+                                <option value="flowering">Flowering</option>
+                                <option value="fruiting">Fruiting</option>
+                                <option value="maturity">Maturity</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="soilCondition">Current Soil Condition</label>
+                            <select id="soilCondition" name="soilCondition" required>
+                                <option value="">Select Soil Condition</option>
+                                <option value="poor">Poor</option>
+                                <option value="fair">Fair</option>
+                                <option value="good">Good</option>
+                                <option value="excellent">Excellent</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="pestIssues">Pest/Disease Issues</label>
+                            <select id="pestIssues" name="pestIssues" required>
+                                <option value="">Select Issues</option>
+                                <option value="none">None</option>
+                                <option value="mild">Mild</option>
+                                <option value="moderate">Moderate</option>
+                                <option value="severe">Severe</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="budget">Budget Range</label>
+                            <select id="budget" name="budget" required>
+                                <option value="">Select Budget</option>
+                                <option value="low">Low ($0-100)</option>
+                                <option value="medium">Medium ($100-500)</option>
+                                <option value="high">High ($500+)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="organicPreference">Organic Input Type</label>
+                            <select id="organicPreference" name="organicPreference" required>
+                                <option value="">Select Type</option>
+                                <option value="fertilizers">Organic Fertilizers</option>
+                                <option value="pesticides">Organic Pesticides</option>
+                                <option value="soil-amendments">Soil Amendments</option>
+                                <option value="all">All Types</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-large">
+                        <i class="fas fa-leaf"></i>
+                        Get Organic Input Recommendations
+                    </button>
+                </form>
+
+                <div id="organicResults" class="results-container" style="display: none;">
+                    <h3>Recommended Organic Inputs</h3>
+                    <div id="organicRecommendations" class="recommendations-grid"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Feedback Section -->
+    <section id="feedback" class="section bg-light">
+        <div class="container">
+            <h2 class="section-title">Share Your Feedback</h2>
+            <p class="section-subtitle">Help us improve AgroFriend by sharing your experience and suggestions</p>
+            
+            <div class="feedback-container">
+                <div class="feedback-form-container">
+                    <form id="feedbackForm" class="feedback-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="userName">Your Name</label>
+                                <input type="text" id="userName" name="userName" placeholder="Enter your name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="userEmail">Email (Optional)</label>
+                                <input type="email" id="userEmail" name="userEmail" placeholder="your.email@example.com">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="feedbackType">Feedback Type</label>
+                            <select id="feedbackType" name="feedbackType" required>
+                                <option value="">Select feedback type</option>
+                                <option value="suggestion">Suggestion</option>
+                                <option value="bug-report">Bug Report</option>
+                                <option value="feature-request">Feature Request</option>
+                                <option value="general">General Feedback</option>
+                                <option value="testimonial">Testimonial</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="rating">Overall Rating</label>
+                            <div class="rating-input">
+                                <input type="radio" id="star5" name="rating" value="5">
+                                <label for="star5" class="star">★</label>
+                                <input type="radio" id="star4" name="rating" value="4">
+                                <label for="star4" class="star">★</label>
+                                <input type="radio" id="star3" name="rating" value="3">
+                                <label for="star3" class="star">★</label>
+                                <input type="radio" id="star2" name="rating" value="2">
+                                <label for="star2" class="star">★</label>
+                                <input type="radio" id="star1" name="rating" value="1">
+                                <label for="star1" class="star">★</label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="feedbackMessage">Your Message</label>
+                            <textarea id="feedbackMessage" name="feedbackMessage" rows="6" placeholder="Share your thoughts, suggestions, or report any issues..." required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="recommendationAccuracy">How accurate were the recommendations?</label>
+                            <select id="recommendationAccuracy" name="recommendationAccuracy">
+                                <option value="">Select accuracy level</option>
+                                <option value="very-accurate">Very Accurate</option>
+                                <option value="somewhat-accurate">Somewhat Accurate</option>
+                                <option value="neutral">Neutral</option>
+                                <option value="somewhat-inaccurate">Somewhat Inaccurate</option>
+                                <option value="very-inaccurate">Very Inaccurate</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="userExperience">How was your overall experience?</label>
+                            <select id="userExperience" name="userExperience">
+                                <option value="">Select experience level</option>
+                                <option value="excellent">Excellent</option>
+                                <option value="good">Good</option>
+                                <option value="average">Average</option>
+                                <option value="poor">Poor</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="newsletter" name="newsletter">
+                                <span class="checkmark"></span>
+                                Subscribe to our newsletter for farming tips and updates
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-large">
+                            <i class="fas fa-paper-plane"></i>
+                            Submit Feedback
+                        </button>
+                    </form>
+                </div>
+
+                <div class="feedback-display">
+                    <h3>Recent Feedback</h3>
+                    <div id="feedbackDisplay" class="feedback-list">
+                        <!-- Feedback will be displayed here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <div class="container">
+            <h2 class="section-title">About AgroFriend</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>AgroFriend is an AI-driven platform that helps farmers make informed decisions about crop selection and organic input usage. Our system analyzes soil data, climate conditions, and other environmental factors to provide personalized recommendations.</p>
+                    <div class="features">
+                        <div class="feature">
+                            <i class="fas fa-brain"></i>
+                            <h4>AI-Powered Analysis</h4>
+                            <p>Advanced algorithms analyze your data to provide accurate recommendations</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-seedling"></i>
+                            <h4>Organic Focus</h4>
+                            <p>Specialized in organic farming solutions and sustainable practices</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-chart-line"></i>
+                            <h4>Data-Driven</h4>
+                            <p>Based on scientific research and real-world farming data</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-seedling"></i>
+                    <span>AgroFriend</span>
+                </div>
+                <p>&copy; 2024 AgroFriend. All rights reserved. Empowering sustainable agriculture through AI.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
